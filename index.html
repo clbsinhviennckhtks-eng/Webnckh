@@ -274,30 +274,6 @@
                 </div>
             </div>
 
-            <!-- Tab 1: Các Ban chuyên môn -->
-            <div id="tabDepartments" class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-                <div class="bg-ivory rounded-2xl p-7 border border-gray-200/70 hover:border-burgundy/40 hover:shadow-lg transition-all group">
-                    <div class="w-12 h-12 rounded-xl bg-burgundy-soft text-burgundy flex items-center justify-center mb-5 group-hover:bg-burgundy group-hover:text-white transition-colors">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-bold text-charcoal mb-3">Ban Chuyên môn</h3>
-                    <p class="text-sm text-gray-600 leading-relaxed mb-4">
-                        Chịu trách nhiệm xây dựng nội dung học thuật, biên soạn cẩm nang phương pháp nghiên cứu, phản biện chéo đề cương và cố vấn cho sinh viên năm nhất, năm hai.
-                    </p>
-                    <ul class="text-xs font-medium text-burgundy space-y-1.5">
-                        <li>• Biên soạn tài liệu & trích dẫn chuẩn</li>
-                        <li>• Hỗ trợ giải đáp mục Hỏi đáp NCKH</li>
-                    </ul>
-                </div>
-
-                <div class="bg-ivory rounded-2xl p-7 border border-gray-200/70 hover:border-burgundy/40 hover:shadow-lg transition-all group">
-                    <div class="w-12 h-12 rounded-xl bg-burgundy-soft text-burgundy flex items-center justify-center mb-5 group-hover:bg-burgundy group-hover:text-white transition-colors">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                        </svg>
-                    </div>
             <!-- Tab 1: Các Ban chuyên môn (Render động từ Firebase) -->
             <div id="deptAdminToolbar" class="hidden justify-end mb-5">
                 <button onclick="openDeptFormModal()" class="px-4 py-2 rounded-xl bg-burgundy text-white text-xs sm:text-sm font-bold hover:bg-burgundy-dark shadow transition-colors inline-flex items-center gap-1.5">
@@ -640,7 +616,7 @@
                     <p id="articlePageLead" class="text-base sm:text-lg font-bold text-charcoal leading-relaxed mb-5"></p>
                     <div id="articlePageBody" class="space-y-4 text-sm sm:text-base text-gray-800 leading-relaxed mb-6"></div>
 
-                    <!-- Danh sách file / biểu mẫu đính kèm dạng "Xem tại đây" (ảnh tham chiếu 4) -->
+                    <!-- Danh sách file / biểu mẫu đính kèm dạng "Xem tại đây" -->
                     <div id="articleAttachmentsWrap" class="hidden my-6 p-4 sm:p-5 rounded-xl bg-ivory border border-gray-200 space-y-2.5">
                         <h3 class="text-xs font-extrabold uppercase tracking-wider text-burgundy mb-2">Tài liệu & Biểu mẫu đính kèm</h3>
                         <ol id="articleAttachmentsList" class="list-decimal list-inside space-y-2 text-sm sm:text-base text-charcoal"></ol>
@@ -650,7 +626,7 @@
                         <img id="articlePageImage" src="" alt="" class="w-full max-h-[520px] object-cover">
                     </div>
 
-                    <!-- Khu vực Bình luận (giống ảnh tham chiếu 1 & 4) -->
+                    <!-- Khu vực Bình luận -->
                     <div class="mt-10 pt-6 border-t-2 border-gray-200">
                         <div class="bg-gray-100 px-4 py-2.5 mb-5">
                             <h3 class="text-sm font-extrabold text-burgundy">Bình luận</h3>
@@ -686,7 +662,7 @@
                     </div>
                 </article>
 
-                <!-- Cột phải (hiển thị bên phải trên máy tính như ảnh 1, xuống dưới trên điện thoại) -->
+                <!-- Cột phải -->
                 <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
                     <div class="border border-gray-200 rounded-xl overflow-hidden bg-white shadow-sm">
                         <div class="bg-burgundy-dark text-white text-center py-2.5 px-4 text-xs font-extrabold uppercase tracking-wider">
@@ -1203,6 +1179,24 @@
             });
         }
 
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function formatArticleBodyHtml(rawText) {
+            const paragraphs = String(rawText || '').split(/\n+/).map(p => p.trim()).filter(Boolean);
+            return paragraphs.map(p => {
+                if (/^([IVX]+\.|[0-9]+\.\s+[A-ZÀ-Ỹ])/.test(p) && p.length < 110) {
+                    return `<h2 class="text-base sm:text-lg font-extrabold text-charcoal pt-2">${escapeHtml(p)}</h2>`;
+                }
+                return `<p class="text-gray-800 leading-relaxed">${escapeHtml(p)}</p>`;
+            }).join('');
+        }
+
         // =========================================================================
         // 1. CẤU HÌNH ĐĂNG NHẬP & TRẠNG THÁI NGƯỜI DÙNG
         // =========================================================================
@@ -1554,48 +1548,63 @@
         });
 
         // =========================================================================
-        // 1C. QUẢN LÝ TIN HOẠT ĐỘNG CLB (ĐỒNG BỘ FIREBASE)
+        // 1C. QUẢN LÝ THÔNG BÁO & TIN HOẠT ĐỘNG CLB (ĐỒNG BỘ FIREBASE)
         // =========================================================================
         const defaultNews = [
             {
                 id: 1,
+                type: 'news',
                 tag: 'Hội nghị - Hội thảo',
                 date: '23/12/2026',
                 title: 'CLB Sinh viên Nghiên cứu Khoa học tổ chức Hội nghị triển khai công tác nghiên cứu năm 2027',
                 image: 'https://placehold.co/800x480/7A1C1C/F3E8C8?text=HOI+NGHI+TRIEN+KHAI+CONG+TAC+2027',
                 lead: 'Sáng ngày 23/12/2026, CLB Sinh viên Nghiên cứu Khoa học đã long trọng tổ chức Hội nghị triển khai kế hoạch hoạt động học thuật năm 2027 nhằm nâng cao chất lượng đề tài sinh viên và thúc đẩy liêm chính khoa học.',
-                content: 'I. Mục đích và phạm vi triển khai\nHội nghị nhằm tổng kết toàn diện kết quả nghiên cứu khoa học sinh viên trong năm học vừa qua với hơn 45 công trình được công bố, đồng thời định hướng trọng tâm hoạt động cho năm 2027.\n\nII. Các nội dung trọng tâm năm 2027\n1. Đẩy mạnh mô hình cố vấn học thuật 1-1 giữa sinh viên khóa trên, giảng viên hướng dẫn và sinh viên năm nhất, năm hai.\n2. Tổ chức chuỗi Workshop chuyên sâu về phương pháp định tính, định lượng và kỹ năng trích dẫn chuẩn APA 7th.\n3. Phát huy hiệu quả Ngân hàng Ý tưởng và Trợ lý AI trên cổng thông tin CLB để hỗ trợ sinh viên hình thành đề cương bài bản, trung thực.'
+                content: 'I. Mục đích và phạm vi triển khai\nHội nghị nhằm tổng kết toàn diện kết quả nghiên cứu khoa học sinh viên trong năm học vừa qua với hơn 45 công trình được công bố, đồng thời định hướng trọng tâm hoạt động cho năm 2027.\n\nII. Các nội dung trọng tâm năm 2027\n1. Đẩy mạnh mô hình cố vấn học thuật 1-1 giữa sinh viên khóa trên, giảng viên hướng dẫn và sinh viên năm nhất, năm hai.\n2. Tổ chức chuỗi Workshop chuyên sâu về phương pháp định tính, định lượng và kỹ năng trích dẫn chuẩn APA 7th.\n3. Phát huy hiệu quả Ngân hàng Ý tưởng và Trợ lý AI trên cổng thông tin CLB để hỗ trợ sinh viên hình thành đề cương bài bản, trung thực.',
+                attachments: [],
+                comments: []
             },
             {
                 id: 2,
-                tag: 'Quy định & Thông báo',
+                type: 'notice',
+                tag: 'Quy định, quy chế, biểu mẫu',
                 date: '19/12/2026',
-                title: 'Thông báo: Về việc mở đăng ký đề xuất ý tưởng đề tài NCKH sinh viên đợt 1 năm học 2026 - 2027',
-                image: 'https://placehold.co/400x260/9B2C2C/FFFFFF?text=THONG+BAO',
+                title: 'Thông báo: Mở đăng ký đề xuất ý tưởng đề tài NCKH sinh viên đợt 1 năm học 2026 - 2027',
+                image: '',
                 lead: 'Ban Chuyên môn CLB trân trọng thông báo tới toàn thể sinh viên về thời hạn tiếp nhận bản đề xuất ý tưởng nghiên cứu khoa học đợt 1 năm học 2026 - 2027.',
-                content: 'I. Đối tượng và thời gian đăng ký\nToàn thể sinh viên đang theo học tại trường có niềm đam mê nghiên cứu khoa học đều có thể đăng ký theo hình thức cá nhân hoặc nhóm (tối đa 5 thành viên) trước ngày 15/01/2027.\n\nII. Cách thức nộp đề xuất\n1. Truy cập mục Ngân hàng Ý tưởng trên website chính thức của CLB và nhấn nút "Thêm ý tưởng đề tài mới".\n2. Điền đầy đủ tên đề tài dự kiến, lĩnh vực nghiên cứu và mục tiêu cốt lõi.\n3. Ban Chuyên môn sẽ rà soát, hỗ trợ ghép nhóm và giới thiệu giảng viên hướng dẫn phù hợp trong vòng 5 ngày làm việc.'
+                content: 'I. Đối tượng và thời gian đăng ký\nToàn thể sinh viên đang theo học tại trường có niềm đam mê nghiên cứu khoa học đều có thể đăng ký theo hình thức cá nhân hoặc nhóm (tối đa 5 thành viên) trước ngày 15/01/2027.\n\nII. Cách thức nộp đề xuất\n1. Truy cập mục Ngân hàng Ý tưởng trên website chính thức của CLB và nhấn nút "Thêm ý tưởng đề tài mới".\n2. Điền đầy đủ tên đề tài dự kiến, lĩnh vực nghiên cứu và mục tiêu cốt lõi.\n3. Ban Chuyên môn sẽ rà soát, hỗ trợ ghép nhóm và giới thiệu giảng viên hướng dẫn phù hợp trong vòng 5 ngày làm việc.',
+                attachments: [
+                    { label: 'Mẫu đăng ký đề tài NCKH sinh viên', url: 'https://drive.google.com/' }
+                ],
+                comments: []
             },
             {
                 id: 3,
+                type: 'news',
                 tag: 'Tin hoạt động',
                 date: '14/12/2026',
                 title: 'Ban Chuyên môn CLB tổ chức buổi sinh hoạt chuyên đề: Kỹ năng đọc nhanh và tổng quan tài liệu khoa học',
                 image: 'https://placehold.co/400x260/561212/F3E8C8?text=SINH+HOAT+CHUYEN+DE',
                 lead: 'Buổi sinh hoạt chuyên đề thu hút hơn 120 sinh viên các khóa tham dự, tập trung tháo gỡ khó khăn phổ biến nhất của người mới bắt đầu làm nghiên cứu.',
-                content: 'I. Nội dung chia sẻ tại chuyên đề\nCác diễn giả đã hướng dẫn trực tiếp quy trình tìm kiếm bài báo uy tín trên Google Scholar, Scopus và cách xây dựng ma trận tổng quan tài liệu (Literature Matrix) để nhanh chóng phát hiện khoảng trống nghiên cứu.\n\nII. Thực hành công cụ trích dẫn\nSinh viên tham dự được thực hành cài đặt và sử dụng Zotero ngay tại hội trường, giúp tự động hóa danh mục tài liệu tham khảo và đảm bảo tính liêm chính học thuật.'
+                content: 'I. Nội dung chia sẻ tại chuyên đề\nCác diễn giả đã hướng dẫn trực tiếp quy trình tìm kiếm bài báo uy tín trên Google Scholar, Scopus và cách xây dựng ma trận tổng quan tài liệu (Literature Matrix) để nhanh chóng phát hiện khoảng trống nghiên cứu.\n\nII. Thực hành công cụ trích dẫn\nSinh viên tham dự được thực hành cài đặt và sử dụng Zotero ngay tại hội trường, giúp tự động hóa danh mục tài liệu tham khảo và đảm bảo tính liêm chính học thuật.',
+                attachments: [],
+                comments: []
             },
             {
                 id: 4,
+                type: 'news',
                 tag: 'Tin hoạt động',
                 date: '08/12/2026',
                 title: 'CLB Sinh viên NCKH tổ chức tập huấn kỹ năng thuyết trình và bảo vệ đề tài trước Hội đồng phản biện',
                 image: 'https://placehold.co/400x260/374151/FFFFFF?text=TAP+HUAN+BAO+VE',
                 lead: 'Chương trình tập huấn thực chiến giúp các nhóm nghiên cứu hoàn thiện kỹ năng trình bày báo cáo khoa học súc tích, logic và bản lĩnh trước Hội đồng.',
-                content: 'I. Thiết kế slide học thuật tinh gọn\nCác nhóm được hướng dẫn cách chuyển hóa bảng số liệu phức tạp thành biểu đồ trực quan, giới hạn lượng chữ trên mỗi trang trình chiếu và phân bổ thời gian hợp lý trong 10 phút báo cáo.\n\nII. Mô phỏng phiên hỏi đáp phản biện\nBan Cố vấn đã đặt ra các tình huống phản biện thực tế về cỡ mẫu, độ tin cậy dữ liệu và tính ứng dụng, giúp sinh viên rèn luyện khả năng lập luận chặt chẽ.'
+                content: 'I. Thiết kế slide học thuật tinh gọn\nCác nhóm được hướng dẫn cách chuyển hóa bảng số liệu phức tạp thành biểu đồ trực quan, giới hạn lượng chữ trên mỗi trang trình chiếu và phân bổ thời gian hợp lý trong 10 phút báo cáo.\n\nII. Mô phỏng phiên hỏi đáp phản biện\nBan Cố vấn đã đặt ra các tình huống phản biện thực tế về cỡ mẫu, độ tin cậy dữ liệu và tính ứng dụng, giúp sinh viên rèn luyện khả năng lập luận chặt chẽ.',
+                attachments: [],
+                comments: []
             }
         ];
 
         let newsData = JSON.parse(localStorage.getItem('clb_nckh_news')) || defaultNews;
+        let currentArticleId = null;
 
         function saveNews() {
             localStorage.setItem('clb_nckh_news', JSON.stringify(newsData));
@@ -1682,64 +1691,6 @@
             container.innerHTML = featuredHtml + `<div class="mt-1 divide-y divide-gray-100">${listHtml}</div>`;
         }
 
-            if (newsData.length === 0) {
-                container.innerHTML = `<p class="text-center text-gray-500 text-sm py-8">Chưa có bài viết nào. Ban Quản trị hãy bấm "Đăng bài mới" để tạo bản tin đầu tiên.</p>`;
-                return;
-            }
-
-            const featured = newsData[0];
-            const others = newsData.slice(1);
-            const fallbackBig = 'https://placehold.co/800x480/7A1C1C/F3E8C8?text=TIN+HOAT+DONG+CLB';
-            const fallbackSmall = 'https://placehold.co/400x260/9B2C2C/FFFFFF?text=CLB+NCKH';
-
-            const featuredDeleteBtn = isLoggedIn ? `
-                <button onclick="event.stopPropagation(); deleteNews(${featured.id})" class="mt-2 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-red-50 text-red-700 border border-red-200 text-xs font-semibold hover:bg-red-100 transition-colors">
-                    Xóa bài này
-                </button>
-            ` : '';
-
-            const featuredHtml = `
-                <article onclick="openNewsDetail(${featured.id})" class="cursor-pointer group pb-6 border-b border-gray-200">
-                    <div class="w-full overflow-hidden rounded-xl border border-gray-200/80 mb-4 bg-gray-100">
-                        <img src="${escapeHtml(featured.image || fallbackBig)}" onerror="this.onerror=null;this.src='${fallbackBig}';" alt="${escapeHtml(featured.title)}" class="w-full h-56 sm:h-80 object-cover group-hover:scale-[1.02] transition-transform duration-300">
-                    </div>
-                    <h3 class="text-lg sm:text-2xl font-bold text-charcoal group-hover:text-burgundy leading-snug transition-colors">
-                        ${escapeHtml(featured.title)}
-                    </h3>
-                    <div class="flex items-center justify-between gap-2 mt-2">
-                        <span class="text-xs font-medium text-gray-500">${escapeHtml(featured.tag)} • ${escapeHtml(featured.date)}</span>
-                        ${featuredDeleteBtn}
-                    </div>
-                </article>
-            `;
-
-            const listHtml = others.map(item => {
-                const deleteBtn = isLoggedIn ? `
-                    <button onclick="event.stopPropagation(); deleteNews(${item.id})" class="mt-1.5 inline-flex items-center px-2 py-0.5 rounded bg-red-50 text-red-700 border border-red-200 text-[11px] font-semibold hover:bg-red-100 transition-colors">
-                        Xóa
-                    </button>
-                ` : '';
-
-                return `
-                    <article onclick="openNewsDetail(${item.id})" class="cursor-pointer group flex items-start gap-4 py-4 border-b border-gray-100 last:border-b-0">
-                        <div class="w-28 h-20 sm:w-40 sm:h-24 shrink-0 overflow-hidden rounded-lg border border-gray-200/80 bg-gray-100">
-                            <img src="${escapeHtml(item.image || fallbackSmall)}" onerror="this.onerror=null;this.src='${fallbackSmall}';" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                        </div>
-                        <div class="flex-1 min-w-0">
-                            <h4 class="text-sm sm:text-base font-bold text-charcoal group-hover:text-burgundy leading-snug line-clamp-3 transition-colors">
-                                ${escapeHtml(item.title)}
-                            </h4>
-                            <div class="flex items-center justify-between gap-2 mt-1.5">
-                                <span class="text-[11px] text-gray-500">${escapeHtml(item.date)}</span>
-                                ${deleteBtn}
-                            </div>
-                        </div>
-                    </article>
-                `;
-            }).join('');
-
-        let currentArticleId = null;
-
         function openNewsDetail(newsId) {
             const item = newsData.find(n => n.id === newsId);
             if (!item) return;
@@ -1770,7 +1721,6 @@
 
             document.getElementById('articlePageBody').innerHTML = formatArticleBodyHtml(item.content);
 
-            // Render file/biểu mẫu đính kèm dạng "Xem tại đây" (ảnh 4)
             const attWrap = document.getElementById('articleAttachmentsWrap');
             const attList = document.getElementById('articleAttachmentsList');
             const atts = Array.isArray(item.attachments) ? item.attachments : [];
@@ -1797,6 +1747,23 @@
             document.getElementById('mainLandingView').classList.add('hidden');
             document.getElementById('articlePageView').classList.remove('hidden');
             window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+
+        function closeArticlePage(scrollToNews = false) {
+            document.getElementById('articlePageView').classList.add('hidden');
+            document.getElementById('mainLandingView').classList.remove('hidden');
+            if (scrollToNews) {
+                const newsSection = document.getElementById('tin-hoat-dong');
+                if (newsSection) newsSection.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function deleteNews(newsId) {
+            if (!isLoggedIn) return;
+            newsData = newsData.filter(n => n.id !== newsId);
+            saveNews();
+            renderNews();
+            showToast('Đã xóa bài viết khỏi danh sách.');
         }
 
         function renderArticleComments(newsId) {
@@ -1836,16 +1803,6 @@
             showToast('Đã gửi bình luận!');
         });
 
-        // =========================================================================
-        // 1D. QUẢN LÝ THÔNG TIN LIÊN HỆ FOOTER (ĐỒNG BỘ FIREBASE)
-        // =========================================================================
-        const defaultContact = {
-            email: 'clb.nckh@sinhvien.edu.vn',
-            fanpage: 'fb.com/clbsinhviennckh',
-            address: 'Phòng Sinh hoạt CLB, Tầng 3 Nhà A'
-        };
-
-        let contactData = JSON.parse(localStorage.getItem('clb_nckh_contact')) || defaultContact;
         document.getElementById('newsPostForm').addEventListener('submit', function(e) {
             e.preventDefault();
             if (!isLoggedIn) return;
@@ -1886,6 +1843,54 @@
             this.reset();
             closeModal('newsFormModal');
             showToast('Đã đăng bài viết & đồng bộ trực tiếp lên web!');
+        });
+
+        // =========================================================================
+        // 1D. QUẢN LÝ THÔNG TIN LIÊN HỆ FOOTER (ĐỒNG BỘ FIREBASE)
+        // =========================================================================
+        const defaultContact = {
+            email: 'clb.nckh@sinhvien.edu.vn',
+            fanpage: 'fb.com/clbsinhviennckh',
+            address: 'Phòng Sinh hoạt CLB, Tầng 3 Nhà A'
+        };
+
+        let contactData = JSON.parse(localStorage.getItem('clb_nckh_contact')) || defaultContact;
+
+        function renderContactInfo() {
+            const emailEl = document.getElementById('footerEmail');
+            const fanpageEl = document.getElementById('footerFanpage');
+            const addressEl = document.getElementById('footerAddress');
+            const adminWrap = document.getElementById('contactAdminWrap');
+            if (!emailEl || !fanpageEl || !addressEl || !adminWrap) return;
+
+            emailEl.textContent = contactData.email;
+            fanpageEl.textContent = contactData.fanpage;
+            addressEl.textContent = contactData.address;
+
+            adminWrap.classList.toggle('hidden', !isLoggedIn);
+        }
+
+        function openEditContactModal() {
+            if (!isLoggedIn) return;
+            document.getElementById('editEmailInput').value = contactData.email;
+            document.getElementById('editFanpageInput').value = contactData.fanpage;
+            document.getElementById('editAddressInput').value = contactData.address;
+            openModal('editContactModal');
+        }
+
+        document.getElementById('editContactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            if (!isLoggedIn) return;
+            contactData = {
+                email: document.getElementById('editEmailInput').value.trim(),
+                fanpage: document.getElementById('editFanpageInput').value.trim(),
+                address: document.getElementById('editAddressInput').value.trim()
+            };
+            localStorage.setItem('clb_nckh_contact', JSON.stringify(contactData));
+            syncToFirebase('contact', contactData);
+            renderContactInfo();
+            closeModal('editContactModal');
+            showToast('Đã cập nhật & đồng bộ thông tin liên hệ lên web!');
         });
 
         // =========================================================================
@@ -1990,26 +1995,6 @@
             renderPublications(currentPubFilter);
             showToast('Đã xóa tài liệu khỏi Kho công trình.');
         }
-        ];
-
-        function renderPublications(filter = 'all') {
-            const grid = document.getElementById('publicationsGrid');
-            const filtered = filter === 'all' ? publicationsData : publicationsData.filter(item => item.category === filter);
-
-            grid.innerHTML = filtered.map(item => `
-                <article class="bg-white rounded-2xl p-6 border border-gray-200/80 flex flex-col hover:border-burgundy/40 hover:shadow-lg transition-all">
-                    <div class="flex items-center justify-between gap-2 mb-4">
-                        <span class="px-3 py-1 rounded-full bg-gold-light text-gold-dark text-xs font-bold">${item.badge}</span>
-                        <span class="text-xs font-semibold text-gray-500">Năm ${item.year}</span>
-                    </div>
-                    <h3 class="text-base sm:text-lg font-bold text-charcoal leading-snug mb-3 flex-1">${item.title}</h3>
-                    <p class="text-xs font-medium text-gray-500 mb-5">Tác giả: <span class="text-burgundy">${item.authors}</span></p>
-                    <button onclick="openSummaryModal(${item.id})" class="w-full py-2.5 rounded-xl bg-ivory border border-gray-200 text-burgundy text-sm font-semibold hover:bg-burgundy hover:text-white hover:border-burgundy transition-all">
-                        Xem tóm tắt
-                    </button>
-                </article>
-            `).join('');
-        }
 
         document.querySelectorAll('.pub-filter-btn').forEach(btn => {
             btn.addEventListener('click', () => {
@@ -2057,14 +2042,6 @@
         function saveIdeas() {
             localStorage.setItem('clb_nckh_ideas', JSON.stringify(ideasData));
             syncToFirebase('ideas', { list: ideasData });
-        }
-
-        function escapeHtml(str) {
-            return String(str)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;');
         }
 
         function renderIdeas() {
@@ -2185,10 +2162,9 @@
         }
 
         // =========================================================================
-        // 4. TRỢ LÝ AI HƯỚNG DẪN NCKH
+        // 4. TRỢ LÝ AI HƯỚNG DẪN NCKH (GỌI QUA /api/chat TRÊN VERCEL)
         // =========================================================================
-        const apiKey = "";
-        const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+        const GEMINI_API_URL = '/api/chat';
 
         const AI_SYSTEM_PROMPT = `Bạn là Cố vấn Học thuật AI của CLB Sinh viên Nghiên cứu Khoa học (CLB SV NCKH).
 Nhiệm vụ của bạn là hướng dẫn sinh viên đại học Việt Nam thực hiện đề tài Nghiên cứu Khoa học một cách bài bản, dễ hiểu, khích lệ và chuẩn mực học thuật.
@@ -2764,7 +2740,6 @@ Bạn đang ấp ủ ý tưởng gì hoặc gặp khó khăn ở bước nào? H
         });
 
         // Khởi tạo toàn bộ dữ liệu khi tải trang
-        renderPublications();
         updateAuthUI();
         resetAiChat();
         initFirebaseListeners();
