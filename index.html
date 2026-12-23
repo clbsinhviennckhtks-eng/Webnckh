@@ -322,7 +322,7 @@
                             Chia sẻ Ý tưởng Đề tài & Tìm đồng đội nghiên cứu
                         </h2>
                         <p class="text-burgundy-soft/90 text-sm sm:text-base leading-relaxed">
-                            Đăng tải ý tưởng sơ khai của bạn để tìm cộng sự, kết nối giảng viên hướng dẫn và nhận phản biện chi tiết ngay lập tức từ Trợ lý AI.
+                            Đăng tải ý tưởng sơ khai của bạn theo từng Khoa để tìm cộng sự, kết nối giảng viên hướng dẫn và nhận phản biện chi tiết ngay lập tức từ Trợ lý AI.
                         </p>
                     </div>
                     <button onclick="openModal('proposalModal')" class="shrink-0 w-full sm:w-auto px-7 py-4 rounded-xl bg-gold text-charcoal font-bold text-sm sm:text-base shadow-lg hover:bg-gold-light transition-all">
@@ -331,12 +331,15 @@
                 </div>
             </div>
 
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+            <div class="flex flex-col gap-3 mb-8">
                 <div class="flex flex-wrap gap-2" id="ideaFilters">
-                    <button data-field="all" class="idea-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-burgundy text-white shadow-sm transition-all">Tất cả lĩnh vực</button>
-                    <button data-field="Công nghệ & AI" class="idea-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-gray-700 border border-gray-200 hover:border-burgundy/40 transition-all">Công nghệ & AI</button>
-                    <button data-field="Kinh tế & Quản trị" class="idea-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-gray-700 border border-gray-200 hover:border-burgundy/40 transition-all">Kinh tế & Quản trị</button>
-                    <button data-field="Giáo dục & Xã hội" class="idea-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-gray-700 border border-gray-200 hover:border-burgundy/40 transition-all">Giáo dục & Xã hội</button>
+                    <button data-field="all" class="idea-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-burgundy text-white shadow-sm transition-all">Tất cả các khoa</button>
+                    <button data-field="KHOA PHÁP LUẬT KINH TẾ - QUỐC TẾ" class="idea-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-gray-700 border border-gray-200 hover:border-burgundy/40 transition-all">KHOA PHÁP LUẬT KINH TẾ - QUỐC TẾ</button>
+                    <button data-field="KHOA LÝ LUẬN CHÍNH TRỊ" class="idea-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-gray-700 border border-gray-200 hover:border-burgundy/40 transition-all">KHOA LÝ LUẬN CHÍNH TRỊ</button>
+                    <button data-field="KHOA PHÁP LUẬT DÂN SỰ VÀ KIỂM SÁT DÂN SỰ" class="idea-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-gray-700 border border-gray-200 hover:border-burgundy/40 transition-all">KHOA PHÁP LUẬT DÂN SỰ VÀ KIỂM SÁT DÂN SỰ</button>
+                    <button data-field="KHOA PHÁP LUẬT HÌNH SỰ VÀ KIỂM SÁT HÌNH SỰ" class="idea-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-gray-700 border border-gray-200 hover:border-burgundy/40 transition-all">KHOA PHÁP LUẬT HÌNH SỰ VÀ KIỂM SÁT HÌNH SỰ</button>
+                    <button data-field="KHOA NHÀ NƯỚC VÀ PHÁP LUẬT" class="idea-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-gray-700 border border-gray-200 hover:border-burgundy/40 transition-all">KHOA NHÀ NƯỚC VÀ PHÁP LUẬT</button>
+                    <button data-field="KHOA TỘI PHẠM HỌC VÀ ĐIỀU TRA TỘI PHẠM" class="idea-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-gray-700 border border-gray-200 hover:border-burgundy/40 transition-all">KHOA TỘI PHẠM HỌC VÀ ĐIỀU TRA TỘI PHẠM</button>
                 </div>
                 <span id="ideasCountText" class="text-xs font-semibold text-gray-500"></span>
             </div>
@@ -454,57 +457,22 @@
         </div>
     </section>
 
-    <!-- SỰ KIỆN & WORKSHOP -->
+    <!-- SỰ KIỆN & WORKSHOP (ĐỘNG + THÊM/XÓA CHO ADMIN) -->
     <section id="su-kien" class="py-16 lg:py-24 bg-ivory border-t border-gray-200/60">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-12">
-                <span class="text-xs font-bold uppercase tracking-widest text-gold-dark">Lịch hoạt động</span>
-                <h2 class="text-2xl sm:text-4xl font-extrabold text-charcoal mt-2 mb-4">Sự kiện & Workshop sắp tới</h2>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-                <div class="bg-white rounded-2xl overflow-hidden border border-gray-200/80 flex flex-col hover:shadow-lg transition-all">
-                    <div class="bg-burgundy-dark px-6 py-4 flex items-center justify-between text-white">
-                        <span class="text-xs font-bold uppercase tracking-wider text-gold">Workshop</span>
-                        <span class="text-xs font-medium bg-white/15 px-2.5 py-1 rounded-full">Mở đăng ký</span>
-                    </div>
-                    <div class="p-6 flex-1 flex flex-col">
-                        <h3 class="text-lg font-bold text-charcoal mb-3 leading-snug">Tập huấn Phương pháp Nghiên cứu Định lượng & Phân tích Dữ liệu</h3>
-                        <p class="text-sm text-gray-600 mb-6">14:00 • Thứ Bảy, 10/01/2027 • Hội trường B2</p>
-                        <button onclick="openEventModal('Tập huấn Phương pháp Nghiên cứu Định lượng & Phân tích Dữ liệu')" class="mt-auto w-full py-2.5 rounded-xl border border-burgundy text-burgundy font-semibold text-sm hover:bg-burgundy hover:text-white transition-all">
-                            Đăng ký tham gia
-                        </button>
-                    </div>
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-gold-dark">Lịch hoạt động</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-charcoal mt-1">Sự kiện & Workshop sắp tới</h2>
                 </div>
-
-                <div class="bg-white rounded-2xl overflow-hidden border border-gray-200/80 flex flex-col hover:shadow-lg transition-all">
-                    <div class="bg-burgundy px-6 py-4 flex items-center justify-between text-white">
-                        <span class="text-xs font-bold uppercase tracking-wider text-gold">Tọa đàm</span>
-                        <span class="text-xs font-medium bg-white/15 px-2.5 py-1 rounded-full">Mở đăng ký</span>
-                    </div>
-                    <div class="p-6 flex-1 flex flex-col">
-                        <h3 class="text-lg font-bold text-charcoal mb-3 leading-snug">Bí quyết Chọn đề tài & Làm việc hiệu quả với Giảng viên hướng dẫn</h3>
-                        <p class="text-sm text-gray-600 mb-6">18:30 • Thứ Năm, 22/01/2027 • Phòng C104</p>
-                        <button onclick="openEventModal('Bí quyết Chọn đề tài & Làm việc hiệu quả với Giảng viên hướng dẫn')" class="mt-auto w-full py-2.5 rounded-xl border border-burgundy text-burgundy font-semibold text-sm hover:bg-burgundy hover:text-white transition-all">
-                            Đăng ký tham gia
-                        </button>
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-2xl overflow-hidden border border-gray-200/80 flex flex-col hover:shadow-lg transition-all">
-                    <div class="bg-burgundy-dark px-6 py-4 flex items-center justify-between text-white">
-                        <span class="text-xs font-bold uppercase tracking-wider text-gold">Sinh hoạt chuyên đề</span>
-                        <span class="text-xs font-medium bg-white/15 px-2.5 py-1 rounded-full">Sắp mở</span>
-                    </div>
-                    <div class="p-6 flex-1 flex flex-col">
-                        <h3 class="text-lg font-bold text-charcoal mb-3 leading-snug">Hướng dẫn Trình bày Báo cáo & Trích dẫn chuẩn học thuật</h3>
-                        <p class="text-sm text-gray-600 mb-6">08:30 • Chủ Nhật, 07/02/2027 • Zoom & A302</p>
-                        <button onclick="openEventModal('Hướng dẫn Trình bày Báo cáo & Trích dẫn chuẩn học thuật')" class="mt-auto w-full py-2.5 rounded-xl border border-burgundy text-burgundy font-semibold text-sm hover:bg-burgundy hover:text-white transition-all">
-                            Đăng ký tham gia
-                        </button>
-                    </div>
+                <div id="eventsAdminToolbar" class="hidden">
+                    <button onclick="openModal('eventFormModal')" class="px-4 py-2.5 rounded-xl bg-burgundy text-white text-xs sm:text-sm font-bold hover:bg-burgundy-dark shadow transition-colors">
+                        + Thêm sự kiện mới
+                    </button>
                 </div>
             </div>
+
+            <div id="eventsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8"></div>
         </div>
     </section>
 
@@ -524,7 +492,6 @@
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-                <!-- Cột nội dung chính -->
                 <article class="lg:col-span-8">
                     <h1 id="articlePageTitle" class="text-2xl sm:text-3xl font-extrabold text-burgundy uppercase leading-tight tracking-tight mb-2"></h1>
                     <p id="articlePageDate" class="text-xs sm:text-sm text-gray-500 mb-5 pb-4 border-b border-gray-200"></p>
@@ -534,13 +501,11 @@
                     </div>
                     <div id="articlePageBody" class="space-y-4 text-sm sm:text-base text-gray-800 leading-relaxed"></div>
 
-                    <!-- File / Biểu mẫu đính kèm ("Xem tại đây") -->
                     <div id="articleAttachmentsWrap" class="hidden mt-7 p-4 sm:p-5 rounded-xl bg-ivory border border-gray-200">
                         <h3 class="text-sm font-extrabold text-charcoal mb-3">Tài liệu / Biểu mẫu đính kèm:</h3>
                         <ol id="articleAttachmentsList" class="list-decimal list-inside space-y-2 text-sm text-gray-800"></ol>
                     </div>
 
-                    <!-- Bình luận cuối bài -->
                     <div class="mt-10 pt-6 border-t border-gray-200">
                         <h3 class="text-base font-extrabold text-burgundy mb-4">Bình luận</h3>
                         <div id="articleCommentsList" class="space-y-3 mb-6"></div>
@@ -557,7 +522,6 @@
                     </div>
                 </article>
 
-                <!-- Cột phải Sidebar (Chỉ hiện 2 cột trên máy tính) -->
                 <aside class="lg:col-span-4 space-y-6">
                     <div class="bg-ivory rounded-2xl border border-gray-200 p-5">
                         <h3 class="text-sm font-extrabold uppercase tracking-wider text-burgundy mb-4 pb-2 border-b border-gray-200">Bài viết khác</h3>
@@ -603,7 +567,7 @@
                         <li><a href="#co-cau" class="hover:text-white">Cơ cấu tổ chức</a></li>
                         <li><a href="#tin-hoat-dong" class="hover:text-white">Thông báo & Tin tức</a></li>
                         <li><a href="#cong-trinh" class="hover:text-white">Kho công trình</a></li>
-                        <li><a href="#y-tuong" class="hover:text-white">Ngân hàng ý tưởng</a></li>
+                        <li><a href="#su-kien" class="hover:text-white">Sự kiện & Workshop</a></li>
                     </ul>
                 </div>
 
@@ -671,19 +635,47 @@
         </div>
     </div>
 
-    <!-- Modal Thêm Ý tưởng -->
+    <!-- Modal Thêm Sự kiện mới (Admin) -->
+    <div id="eventFormModal" class="modal fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/55 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
+            <button onclick="closeModal('eventFormModal')" class="absolute top-4 right-4 text-gray-400 hover:text-charcoal p-1">✕</button>
+            <h3 class="text-xl font-extrabold text-burgundy mb-4">Thêm Sự kiện / Workshop mới</h3>
+            <form id="eventCreateForm" class="space-y-3">
+                <div class="grid grid-cols-2 gap-3">
+                    <input id="evCategoryInput" type="text" required placeholder="Loại (VD: Workshop)" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm">
+                    <select id="evStatusInput" class="w-full px-3 py-2.5 rounded-xl border border-gray-300 text-sm">
+                        <option value="Mở đăng ký">Mở đăng ký</option>
+                        <option value="Sắp mở">Sắp mở</option>
+                        <option value="Đã kết thúc">Đã kết thúc</option>
+                    </select>
+                </div>
+                <input id="evTitleInput" type="text" required placeholder="Tên sự kiện *" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm">
+                <input id="evTimeInput" type="text" required placeholder="Thời gian (VD: 14:00 • Thứ Bảy, 10/01/2027) *" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm">
+                <input id="evLocationInput" type="text" required placeholder="Địa điểm (VD: Hội trường B2 / Zoom) *" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm">
+                <button type="submit" class="w-full py-3 rounded-xl bg-burgundy text-white font-semibold text-sm hover:bg-burgundy-dark shadow">Đăng sự kiện ngay</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Thêm Ý tưởng (Cập nhật 6 Khoa) -->
     <div id="proposalModal" class="modal fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
         <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative">
             <button onclick="closeModal('proposalModal')" class="absolute top-4 right-4 text-gray-400 hover:text-charcoal p-1">✕</button>
             <h3 class="text-xl font-extrabold text-burgundy mb-4">Thêm Ý tưởng Đề tài mới</h3>
             <form id="ideaForm" class="space-y-4">
                 <input id="ideaTitle" type="text" required placeholder="Tên đề tài dự kiến *" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:ring-2 focus:ring-burgundy/30 focus:outline-none">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <select id="ideaField" required class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none">
-                        <option value="Công nghệ & AI">Công nghệ & AI</option>
-                        <option value="Kinh tế & Quản trị">Kinh tế & Quản trị</option>
-                        <option value="Giáo dục & Xã hội">Giáo dục & Xã hội</option>
-                    </select>
+                <div class="grid grid-cols-1 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Khoa chuyên môn *</label>
+                        <select id="ideaField" required class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs sm:text-sm focus:outline-none">
+                            <option value="KHOA PHÁP LUẬT KINH TẾ - QUỐC TẾ">KHOA PHÁP LUẬT KINH TẾ - QUỐC TẾ</option>
+                            <option value="KHOA LÝ LUẬN CHÍNH TRỊ">KHOA LÝ LUẬN CHÍNH TRỊ</option>
+                            <option value="KHOA PHÁP LUẬT DÂN SỰ VÀ KIỂM SÁT DÂN SỰ">KHOA PHÁP LUẬT DÂN SỰ VÀ KIỂM SÁT DÂN SỰ</option>
+                            <option value="KHOA PHÁP LUẬT HÌNH SỰ VÀ KIỂM SÁT HÌNH SỰ">KHOA PHÁP LUẬT HÌNH SỰ VÀ KIỂM SÁT HÌNH SỰ</option>
+                            <option value="KHOA NHÀ NƯỚC VÀ PHÁP LUẬT">KHOA NHÀ NƯỚC VÀ PHÁP LUẬT</option>
+                            <option value="KHOA TỘI PHẠM HỌC VÀ ĐIỀU TRA TỘI PHẠM">KHOA TỘI PHẠM HỌC VÀ ĐIỀU TRA TỘI PHẠM</option>
+                        </select>
+                    </div>
                     <input id="ideaAuthor" type="text" required placeholder="Người đề xuất / Khóa *" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none">
                 </div>
                 <textarea id="ideaDesc" rows="3" required placeholder="Mô tả ngắn gọn mục tiêu & vấn đề *" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none resize-none"></textarea>
@@ -745,7 +737,7 @@
         </div>
     </div>
 
-    <!-- Modal Đăng bài / Thông báo / Biểu mẫu mới (Hỗ trợ Tải ảnh từ thiết bị) -->
+    <!-- Modal Đăng bài / Thông báo / Biểu mẫu mới -->
     <div id="newsFormModal" class="modal fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/55 backdrop-blur-sm">
         <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
             <button onclick="closeModal('newsFormModal')" class="absolute top-4 right-4 text-gray-400 hover:text-charcoal p-1">✕</button>
@@ -774,12 +766,12 @@
                         <img id="newsImagePreview" src="" alt="Xem trước" class="w-full h-36 object-cover rounded-xl border border-gray-200">
                         <button type="button" onclick="clearNewsImageUpload()" class="absolute top-2 right-2 px-2 py-1 rounded-lg bg-black/60 text-white text-[11px] font-bold">Bỏ ảnh</button>
                     </div>
-                    <input id="newsImageInput" type="url" placeholder="Hoặc dán link ảnh https://..." class="w-full px-3.5 py-2 rounded-xl border border-gray-300 text-sm">
+                    <input id="newsImageInput" type="url" placeholder="Hoặc dán link ảnh https://..." class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm">
                 </div>
 
-                <textarea id="newsLeadInput" rows="2" placeholder="Đoạn mở đầu tóm tắt (Sapo in đậm)" class="w-full px-3.5 py-2 rounded-xl border border-gray-300 text-sm resize-none"></textarea>
-                <textarea id="newsContentInput" rows="4" required placeholder="Nội dung chi tiết bài viết *" class="w-full px-3.5 py-2 rounded-xl border border-gray-300 text-sm resize-y"></textarea>
-                <textarea id="newsAttachInput" rows="2" placeholder="File/Link đính kèm (mỗi dòng: Tên tài liệu | https://link-file)" class="w-full px-3.5 py-2 rounded-xl border border-gray-300 text-xs resize-none"></textarea>
+                <textarea id="newsLeadInput" rows="2" placeholder="Đoạn mở đầu tóm tắt (Sapo in đậm)" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm resize-none"></textarea>
+                <textarea id="newsContentInput" rows="4" required placeholder="Nội dung chi tiết bài viết *" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm resize-y"></textarea>
+                <textarea id="newsAttachInput" rows="2" placeholder="File/Link đính kèm (mỗi dòng: Tên tài liệu | https://link-file)" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs resize-none"></textarea>
                 <button type="submit" class="w-full py-3 rounded-xl bg-burgundy text-white font-semibold text-sm hover:bg-burgundy-dark shadow">Đăng bài ngay</button>
             </form>
         </div>
@@ -916,6 +908,7 @@
             renderBoard();
             renderNews();
             renderPublications(currentPubFilter);
+            renderEvents();
             renderContactInfo();
             renderIdeas();
             renderQA();
@@ -1439,9 +1432,16 @@
             openModal('summaryModal');
         }
 
-        // ---- 7. Ý TƯỞNG ----
+        // ---- 7. Ý TƯỞNG (THEO 6 KHOA) ----
         const defaultIdeas = [
-            { id: 101, title: 'Ứng dụng AI nhắc nhở học tập cá nhân hóa cho sinh viên năm nhất', field: 'Công nghệ & AI', author: 'Ngô Hoàng Long - K67', desc: 'Khảo sát nguyên nhân trì hoãn học tập và thiết kế mô hình trợ lý lập lịch.', status: 'Đang tìm nhóm' }
+            {
+                id: 101,
+                title: 'Hoàn thiện pháp luật về bảo vệ dữ liệu cá nhân trong giao dịch thương mại điện tử tại Việt Nam',
+                field: 'KHOA PHÁP LUẬT KINH TẾ - QUỐC TẾ',
+                author: 'Ngô Hoàng Long - K12',
+                desc: 'Phân tích thực trạng áp dụng quy định bảo vệ dữ liệu cá nhân và kiến nghị hoàn thiện khung pháp lý cho doanh nghiệp số.',
+                status: 'Đang tìm nhóm'
+            }
         ];
         let ideasData = JSON.parse(localStorage.getItem('clb_nckh_ideas')) || defaultIdeas;
         let currentIdeaField = 'all';
@@ -1455,10 +1455,12 @@
             const grid = document.getElementById('ideasGrid');
             const filtered = currentIdeaField === 'all' ? ideasData : ideasData.filter(i => i.field === currentIdeaField);
             document.getElementById('ideasCountText').textContent = `Hiển thị ${filtered.length} ý tưởng`;
-            grid.innerHTML = filtered.map(item => `
+            grid.innerHTML = filtered.length === 0
+                ? '<div class="col-span-full bg-white rounded-2xl p-8 text-center text-gray-500 text-sm border border-dashed">Chưa có ý tưởng nào thuộc khoa này. Hãy bấm <strong>"+ Thêm ý tưởng đề tài mới"</strong> để khởi xướng!</div>'
+                : filtered.map(item => `
                 <article class="bg-white rounded-2xl p-6 border border-gray-200/80 flex flex-col hover:shadow-lg transition-all">
                     <div class="flex flex-wrap justify-between gap-2 mb-3">
-                        <span class="px-2.5 py-1 rounded-full bg-ivory border text-burgundy text-[11px] font-bold">${escapeHtml(item.field)}</span>
+                        <span class="px-2.5 py-1 rounded-full bg-ivory border text-burgundy text-[10px] font-bold">${escapeHtml(item.field)}</span>
                         <span class="px-2.5 py-1 rounded-full ${item.status === 'Đã có cố vấn' ? 'bg-green-100 text-green-800' : 'bg-gold-light text-gold-dark'} text-[11px] font-bold">${escapeHtml(item.status)}</span>
                     </div>
                     <h3 class="text-base font-bold text-charcoal mb-2">${escapeHtml(item.title)}</h3>
@@ -1493,8 +1495,8 @@
 
         document.querySelectorAll('.idea-filter-btn').forEach(btn => {
             btn.addEventListener('click', () => {
-                document.querySelectorAll('.idea-filter-btn').forEach(b => b.className = 'idea-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-gray-700 border border-gray-200');
-                btn.className = 'idea-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-burgundy text-white shadow-sm';
+                document.querySelectorAll('.idea-filter-btn').forEach(b => b.className = 'idea-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-gray-700 border border-gray-200 hover:border-burgundy/40 transition-all');
+                btn.className = 'idea-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-burgundy text-white shadow-sm transition-all';
                 currentIdeaField = btn.dataset.field;
                 renderIdeas();
             });
@@ -1573,7 +1575,7 @@
             sendMessageToAI(t);
         });
 
-        // ---- 9. HỎI ĐÁP (Q&A) ----
+        // ---- 9. HỎI ĐÁP (Q&A) - CÓ QUYỀN XÓA CÂU HỎI CHO ADMIN ----
         const defaultQA = [
             { id: 1, topic: 'NCKH định lượng', author: 'Bảo Ngọc - K67', status: 'Đã giải đáp', question: 'Sinh viên năm nhất làm NCKH định lượng cần cỡ mẫu tối thiểu bao nhiêu?', answer: 'Thông thường cỡ mẫu an toàn dao động từ 150–300 phiếu hợp lệ để chạy tốt Cronbach’s Alpha, EFA và hồi quy.' },
             { id: 2, topic: 'NCKH định tính', author: 'Ẩn danh', status: 'Đã giải đáp', question: 'Khi nào nên chọn phương pháp phỏng vấn sâu?', answer: 'Phỏng vấn sâu phù hợp khi đề tài mang tính khám phá mới mẻ, chưa có thang đo sẵn. Thường cần 8–15 người trả lời đến khi bão hòa dữ liệu.' },
@@ -1607,7 +1609,7 @@
                         </button>
                         <div class="accordion-content"><div class="accordion-inner"><div class="px-5 pb-5 pt-3 border-t bg-white text-sm text-gray-700">
                             <strong class="text-burgundy block mb-1">Phản hồi từ Ban Chuyên môn:</strong>${escapeHtml(item.answer)}
-                            ${isLoggedIn ? `<div class="mt-3 pt-3 border-t border-dashed"><textarea id="adminReply_${item.id}" rows="2" class="w-full p-2 border rounded-lg text-xs mb-2">${escapeHtml(item.answer)}</textarea><button onclick="saveAdminReply(${item.id})" class="px-3 py-1.5 rounded-lg bg-burgundy text-white text-xs font-semibold">Lưu câu trả lời</button></div>` : ''}
+                            ${isLoggedIn ? `<div class="mt-3 pt-3 border-t border-dashed"><textarea id="adminReply_${item.id}" rows="2" class="w-full p-2 border rounded-lg text-xs mb-2">${escapeHtml(item.answer)}</textarea><div class="flex flex-wrap gap-2"><button onclick="saveAdminReply(${item.id})" class="px-3 py-1.5 rounded-lg bg-burgundy text-white text-xs font-semibold hover:bg-burgundy-dark">Lưu câu trả lời</button><button onclick="deleteQA(${item.id})" class="px-3 py-1.5 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs font-bold hover:bg-red-100">Xóa câu hỏi</button></div></div>` : ''}
                         </div></div></div>
                     </div>
                 `).join('');
@@ -1619,6 +1621,14 @@
             x.answer = document.getElementById(`adminReply_${id}`).value.trim();
             x.status = 'Đã giải đáp';
             saveQA(); renderQA(); showToast('Đã lưu câu trả lời!');
+        }
+
+        function deleteQA(id) {
+            if (!isLoggedIn) return;
+            qaData = qaData.filter(q => q.id !== id);
+            saveQA();
+            renderQA();
+            showToast('Đã xóa câu hỏi khỏi mục Hỏi đáp.');
         }
 
         document.querySelectorAll('.qa-filter-btn').forEach(btn => {
@@ -1634,6 +1644,73 @@
             e.preventDefault();
             qaData.unshift({ id: Date.now(), topic: document.getElementById('qaTopic').value, author: document.getElementById('qaAuthor').value.trim() || 'Ẩn danh', status: 'Chờ giải đáp', question: document.getElementById('qaQuestion').value.trim(), answer: 'Ban Chuyên môn sẽ phản hồi sớm nhất.' });
             saveQA(); renderQA(); this.reset(); showToast('Đã gửi câu hỏi!');
+        });
+
+        // ---- 9B. SỰ KIỆN & WORKSHOP (ĐỘNG + THÊM / XÓA) ----
+        const defaultEvents = [
+            { id: 1, category: 'Workshop', status: 'Mở đăng ký', title: 'Tập huấn Phương pháp Nghiên cứu Định lượng & Phân tích Dữ liệu', time: '14:00 • Thứ Bảy, 10/01/2027', location: 'Hội trường B2, Tầng 2' },
+            { id: 2, category: 'Tọa đàm', status: 'Mở đăng ký', title: 'Bí quyết Chọn đề tài & Làm việc hiệu quả với Giảng viên hướng dẫn', time: '18:30 • Thứ Năm, 22/01/2027', location: 'Phòng Hội thảo C104' },
+            { id: 3, category: 'Sinh hoạt chuyên đề', status: 'Sắp mở', title: 'Hướng dẫn Trình bày Báo cáo & Trích dẫn chuẩn học thuật', time: '08:30 • Chủ Nhật, 07/02/2027', location: 'Zoom & Phòng A302' }
+        ];
+        let eventsData = JSON.parse(localStorage.getItem('clb_nckh_events')) || defaultEvents;
+
+        function saveEvents() {
+            localStorage.setItem('clb_nckh_events', JSON.stringify(eventsData));
+            syncToFirebase('events', { list: eventsData });
+        }
+
+        function renderEvents() {
+            const tb = document.getElementById('eventsAdminToolbar');
+            tb.classList.toggle('hidden', !isLoggedIn);
+            const grid = document.getElementById('eventsGrid');
+            if (eventsData.length === 0) {
+                grid.innerHTML = '<div class="col-span-full bg-white rounded-2xl p-8 text-center text-gray-500 text-sm border border-dashed">Chưa có sự kiện nào sắp tới.</div>';
+                return;
+            }
+            grid.innerHTML = eventsData.map((ev, idx) => `
+                <div class="bg-white rounded-2xl overflow-hidden border border-gray-200/80 flex flex-col hover:shadow-lg transition-all">
+                    <div class="${idx % 2 === 0 ? 'bg-burgundy-dark' : 'bg-burgundy'} px-6 py-4 flex items-center justify-between text-white">
+                        <span class="text-xs font-bold uppercase tracking-wider text-gold">${escapeHtml(ev.category)}</span>
+                        <span class="text-xs font-medium bg-white/15 px-2.5 py-1 rounded-full">${escapeHtml(ev.status)}</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="text-lg font-bold text-charcoal mb-3 leading-snug">${escapeHtml(ev.title)}</h3>
+                        <p class="text-sm text-gray-600 mb-6 flex-1">${escapeHtml(ev.time)} • ${escapeHtml(ev.location)}</p>
+                        <div class="flex gap-2 mt-auto">
+                            <button onclick="openEventModal('${escapeHtml(ev.title).replace(/'/g, "\\'")}')" class="flex-1 py-2.5 rounded-xl border border-burgundy text-burgundy font-semibold text-sm hover:bg-burgundy hover:text-white transition-all">
+                                Đăng ký tham gia
+                            </button>
+                            ${isLoggedIn ? `<button onclick="deleteEvent(${ev.id})" class="px-3 py-2.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-bold hover:bg-red-100">Xóa</button>` : ''}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function deleteEvent(id) {
+            if (!isLoggedIn) return;
+            eventsData = eventsData.filter(ev => ev.id !== id);
+            saveEvents();
+            renderEvents();
+            showToast('Đã xóa sự kiện.');
+        }
+
+        document.getElementById('eventCreateForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            if (!isLoggedIn) return;
+            eventsData.unshift({
+                id: Date.now(),
+                category: document.getElementById('evCategoryInput').value.trim(),
+                status: document.getElementById('evStatusInput').value,
+                title: document.getElementById('evTitleInput').value.trim(),
+                time: document.getElementById('evTimeInput').value.trim(),
+                location: document.getElementById('evLocationInput').value.trim()
+            });
+            saveEvents();
+            renderEvents();
+            this.reset();
+            closeModal('eventFormModal');
+            showToast('Đã thêm sự kiện mới & đồng bộ!');
         });
 
         // ---- 10. QUẢN LÝ ĐĂNG KÝ CLB & SỰ KIỆN + XUẤT CSV ----
@@ -1758,23 +1835,21 @@
         // ---- 12. FIREBASE LISTENERS ----
         function initFirebaseListeners() {
             if (!db) return;
-            const bind = (docName, storageKey, onData) => {
+            const bind = (docName, onData) => {
                 db.collection('clb_data').doc(docName).onSnapshot(doc => {
-                    if (doc.exists) {
-                        const d = doc.data();
-                        onData(d);
-                    }
+                    if (doc.exists) onData(doc.data());
                 }, err => console.warn(docName, err));
             };
-            bind('stats', 'clb_nckh_stats', d => { if (d.members) { statsData = d; localStorage.setItem('clb_nckh_stats', JSON.stringify(statsData)); renderStats(); } });
-            bind('departments', 'clb_nckh_depts', d => { if (Array.isArray(d.list)) { departmentsData = d.list; localStorage.setItem('clb_nckh_depts', JSON.stringify(departmentsData)); renderDepartments(); } });
-            bind('board', 'clb_nckh_board', d => { if (Array.isArray(d.list)) { boardData = d.list; localStorage.setItem('clb_nckh_board', JSON.stringify(boardData)); renderBoard(); } });
-            bind('news', 'clb_nckh_news', d => { if (Array.isArray(d.list)) { newsData = d.list; localStorage.setItem('clb_nckh_news', JSON.stringify(newsData)); renderNews(); } });
-            bind('publications', 'clb_nckh_pubs', d => { if (Array.isArray(d.list)) { publicationsData = d.list; localStorage.setItem('clb_nckh_pubs', JSON.stringify(publicationsData)); renderPublications(currentPubFilter); } });
-            bind('ideas', 'clb_nckh_ideas', d => { if (Array.isArray(d.list)) { ideasData = d.list; localStorage.setItem('clb_nckh_ideas', JSON.stringify(ideasData)); renderIdeas(); } });
-            bind('qa', 'clb_nckh_qa', d => { if (Array.isArray(d.list)) { qaData = d.list; localStorage.setItem('clb_nckh_qa', JSON.stringify(qaData)); renderQA(); } });
-            bind('contact', 'clb_nckh_contact', d => { if (d.email) { contactData = d; localStorage.setItem('clb_nckh_contact', JSON.stringify(contactData)); renderContactInfo(); } });
-            bind('registrations', 'clb_nckh_regs', d => {
+            bind('stats', d => { if (d.members) { statsData = d; localStorage.setItem('clb_nckh_stats', JSON.stringify(statsData)); renderStats(); } });
+            bind('departments', d => { if (Array.isArray(d.list)) { departmentsData = d.list; localStorage.setItem('clb_nckh_depts', JSON.stringify(departmentsData)); renderDepartments(); } });
+            bind('board', d => { if (Array.isArray(d.list)) { boardData = d.list; localStorage.setItem('clb_nckh_board', JSON.stringify(boardData)); renderBoard(); } });
+            bind('news', d => { if (Array.isArray(d.list)) { newsData = d.list; localStorage.setItem('clb_nckh_news', JSON.stringify(newsData)); renderNews(); } });
+            bind('publications', d => { if (Array.isArray(d.list)) { publicationsData = d.list; localStorage.setItem('clb_nckh_pubs', JSON.stringify(publicationsData)); renderPublications(currentPubFilter); } });
+            bind('events', d => { if (Array.isArray(d.list)) { eventsData = d.list; localStorage.setItem('clb_nckh_events', JSON.stringify(eventsData)); renderEvents(); } });
+            bind('ideas', d => { if (Array.isArray(d.list)) { ideasData = d.list; localStorage.setItem('clb_nckh_ideas', JSON.stringify(ideasData)); renderIdeas(); } });
+            bind('qa', d => { if (Array.isArray(d.list)) { qaData = d.list; localStorage.setItem('clb_nckh_qa', JSON.stringify(qaData)); renderQA(); } });
+            bind('contact', d => { if (d.email) { contactData = d; localStorage.setItem('clb_nckh_contact', JSON.stringify(contactData)); renderContactInfo(); } });
+            bind('registrations', d => {
                 if (Array.isArray(d.list)) {
                     const prev = registrationsData.length;
                     registrationsData = d.list;
