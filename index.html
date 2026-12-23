@@ -103,6 +103,9 @@
             color: #1F2937;
         }
     </style>
+    <!-- Thư viện Firebase (bản compat chạy trực tiếp trên 1 file HTML) -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 </head>
 <body class="bg-ivory text-charcoal font-sans antialiased selection:bg-burgundy selection:text-white">
 
@@ -140,7 +143,6 @@
 
                 <!-- Nút hành động Desktop -->
                 <div class="hidden lg:flex items-center gap-2.5">
-                    <!-- Khu vực trạng thái Đăng nhập (Desktop) -->
                     <div id="authAreaDesktop" class="flex items-center gap-2">
                         <button onclick="openModal('loginModal')" class="px-4 py-2.5 rounded-xl bg-ivory border border-gray-300 text-charcoal text-sm font-semibold hover:border-burgundy hover:text-burgundy transition-all flex items-center gap-1.5">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/></svg>
@@ -191,7 +193,7 @@
         <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
                 <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
-                <span>Đang đăng nhập quyền <strong>Ban Quản trị (CLBSVNCKH)</strong> — Bạn có thể sửa BCN, sửa Email/Fanpage, đăng/xóa Tin hoạt động, duyệt ý tưởng và trả lời NCKH.</span>
+                <span>Đang đăng nhập quyền <strong>Ban Quản trị (CLBSVNCKH)</strong> — Dữ liệu được đồng bộ trực tiếp lên máy chủ cho tất cả mọi người.</span>
             </div>
             <button onclick="logout()" class="text-gold hover:underline font-semibold">Đăng xuất</button>
         </div>
@@ -202,7 +204,6 @@
 
     <!-- ================= HERO SECTION ================= -->
     <section id="trang-chu" class="pt-32 pb-16 lg:pt-40 lg:pb-24 bg-gradient-to-b from-burgundy-soft/70 via-ivory to-ivory relative overflow-hidden">
-        <!-- Họa tiết trang trí nền nhẹ nhàng -->
         <div class="absolute top-0 right-0 -mr-24 -mt-24 w-96 h-96 rounded-full bg-burgundy/5 blur-3xl pointer-events-none"></div>
         <div class="absolute bottom-0 left-0 -ml-24 -mb-24 w-80 h-80 rounded-full bg-gold/10 blur-3xl pointer-events-none"></div>
 
@@ -333,22 +334,19 @@
                 </div>
             </div>
 
-            <!-- Tab 2: Ban Chủ nhiệm -->
-            <!-- Tab 2: Ban Chủ nhiệm (Render động bằng JS, hỗ trợ sửa khi đăng nhập quản trị) -->
+            <!-- Tab 2: Ban Chủ nhiệm (Render động từ Firebase) -->
             <div id="tabBoard" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
         </div>
     </section>
 
-    <!-- ================= TIN HOẠT ĐỘNG CLB (GIAO DIỆN THEO ẢNH THAM CHIẾU) ================= -->
+    <!-- ================= TIN HOẠT ĐỘNG CLB ================= -->
     <section id="tin-hoat-dong" class="py-16 lg:py-24 bg-ivory border-t border-gray-200/60">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="bg-white rounded-2xl border border-gray-200/90 shadow-md overflow-hidden">
-                <!-- Thanh tiêu đề ngang phong cách cổng thông tin -->
                 <div class="bg-burgundy-dark flex items-stretch justify-between">
                     <div class="bg-burgundy-light text-white px-5 sm:px-7 py-3.5 text-sm sm:text-base font-extrabold uppercase tracking-wide flex items-center">
                         TIN HOẠT ĐỘNG CLB
                     </div>
-                    <!-- Nút đăng bài mới (Chỉ hiện khi đăng nhập quyền quản trị CLBSVNCKH) -->
                     <div id="newsAdminToolbar" class="hidden items-center pr-3 sm:pr-4">
                         <button onclick="openModal('newsFormModal')" class="px-3.5 py-1.5 rounded-lg bg-gold text-charcoal text-xs sm:text-sm font-bold hover:bg-gold-light transition-colors flex items-center gap-1.5 shadow-sm">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
@@ -357,7 +355,6 @@
                     </div>
                 </div>
 
-                <!-- Nội dung danh sách tin tức (Bài nổi bật ở trên + Danh sách bài nhỏ bên dưới) -->
                 <div id="newsFeedContainer" class="p-5 sm:p-7"></div>
             </div>
         </div>
@@ -371,7 +368,6 @@
                     <span class="text-xs font-bold uppercase tracking-widest text-gold-dark">Học liệu & Công bố</span>
                     <h2 class="text-2xl sm:text-4xl font-extrabold text-charcoal mt-2">Kho Công trình & Tài liệu tiêu biểu</h2>
                 </div>
-                <!-- Bộ lọc danh mục -->
                 <div class="flex flex-wrap gap-2" id="pubFilters">
                     <button data-filter="all" class="pub-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-burgundy text-white shadow-sm transition-all">Tất cả</button>
                     <button data-filter="award" class="pub-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-gray-700 border border-gray-200 hover:border-burgundy/40 transition-all">Đề tài đạt giải</button>
@@ -379,15 +375,13 @@
                 </div>
             </div>
 
-            <!-- Danh sách thẻ công trình -->
             <div id="publicationsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
         </div>
     </section>
 
-    <!-- ================= NGÂN HÀNG Ý TƯỞNG ĐỀ TÀI & GHÉP NHÓM (MỚI) ================= -->
+    <!-- ================= NGÂN HÀNG Ý TƯỞNG ĐỀ TÀI & GHÉP NHÓM ================= -->
     <section id="y-tuong" class="py-16 lg:py-24 bg-white border-t border-gray-200/60">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <!-- Header & Nút thêm ý tưởng -->
             <div class="bg-burgundy rounded-3xl p-7 sm:p-10 text-white relative overflow-hidden shadow-xl mb-12">
                 <div class="absolute right-0 top-0 -mr-16 -mt-16 w-72 h-72 rounded-full bg-gold/20 blur-3xl pointer-events-none"></div>
                 <div class="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
@@ -407,7 +401,6 @@
                 </div>
             </div>
 
-            <!-- Bộ lọc lĩnh vực ý tưởng -->
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
                 <div class="flex flex-wrap gap-2" id="ideaFilters">
                     <button data-field="all" class="idea-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-burgundy text-white shadow-sm transition-all">Tất cả lĩnh vực</button>
@@ -418,7 +411,6 @@
                 <span id="ideasCountText" class="text-xs font-semibold text-gray-500"></span>
             </div>
 
-            <!-- Danh sách thẻ Ý tưởng (render bằng JS) -->
             <div id="ideasGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
         </div>
     </section>
@@ -437,9 +429,7 @@
                 </p>
             </div>
 
-            <!-- Khung giao diện Chat AI -->
             <div class="bg-white rounded-3xl border border-gray-200/90 shadow-xl overflow-hidden flex flex-col">
-                <!-- Thanh tiêu đề khung chat -->
                 <div class="bg-burgundy-dark text-white px-5 sm:px-6 py-4 flex items-center justify-between gap-3">
                     <div class="flex items-center gap-3">
                         <div class="w-10 h-10 rounded-xl bg-white/10 border border-gold/40 flex items-center justify-center shrink-0">
@@ -457,7 +447,6 @@
                     </button>
                 </div>
 
-                <!-- Các nút gợi ý nhanh (Quick Prompts) -->
                 <div class="bg-ivory px-5 py-3 border-b border-gray-200/80 flex items-center gap-2 overflow-x-auto">
                     <span class="text-xs font-bold text-gray-500 shrink-0">Gợi ý nhanh:</span>
                     <button onclick="sendQuickPrompt('Hãy gợi ý cho mình 3 ý tưởng đề tài NCKH sinh viên mang tính thời sự trong năm 2026 kèm lý do chọn đề tài.')" class="shrink-0 px-3 py-1.5 rounded-full bg-white border border-gray-200 text-xs font-medium text-charcoal hover:border-burgundy hover:text-burgundy transition-colors">
@@ -474,12 +463,8 @@
                     </button>
                 </div>
 
-                <!-- Vùng hiển thị tin nhắn -->
-                <div id="aiChatMessages" class="p-5 sm:p-6 space-y-5 h-[420px] sm:h-[460px] overflow-y-auto bg-white">
-                    <!-- Tin nhắn chào mừng mặc định sẽ được JS render -->
-                </div>
+                <div id="aiChatMessages" class="p-5 sm:p-6 space-y-5 h-[420px] sm:h-[460px] overflow-y-auto bg-white"></div>
 
-                <!-- Thanh nhập câu hỏi cho AI -->
                 <form id="aiChatForm" class="p-4 bg-ivory border-t border-gray-200/80 flex items-end gap-3">
                     <textarea id="aiUserInput" rows="1" required placeholder="Nhập ý tưởng đề tài hoặc câu hỏi NCKH của bạn (nhấn Enter để gửi)..." class="flex-1 px-4 py-3 rounded-xl bg-white border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-burgundy/30 focus:border-burgundy resize-none max-h-32"></textarea>
                     <button id="aiSendBtn" type="submit" class="px-5 py-3 rounded-xl bg-burgundy text-white font-semibold text-sm hover:bg-burgundy-dark shadow transition-all flex items-center gap-2 shrink-0 disabled:opacity-50 disabled:cursor-not-allowed">
@@ -503,7 +488,6 @@
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-                <!-- Cột trái: Bộ lọc & Danh sách Accordion (8 cột) -->
                 <div class="lg:col-span-8">
                     <div class="flex flex-wrap gap-2 mb-6" id="qaFilters">
                         <button data-topic="all" class="qa-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-burgundy text-white shadow-sm transition-all">Tất cả</button>
@@ -515,7 +499,6 @@
                     <div id="qaList" class="space-y-4"></div>
                 </div>
 
-                <!-- Cột phải: Form gửi câu hỏi (4 cột) -->
                 <div class="lg:col-span-4 bg-ivory rounded-2xl p-6 sm:p-7 border border-gray-200 shadow-sm lg:sticky lg:top-28">
                     <div class="flex items-center gap-3 mb-4">
                         <div class="w-10 h-10 rounded-xl bg-burgundy text-gold flex items-center justify-center">
@@ -568,7 +551,6 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-                <!-- Sự kiện 1 -->
                 <div class="bg-white rounded-2xl overflow-hidden border border-gray-200/80 flex flex-col hover:shadow-lg transition-all">
                     <div class="bg-burgundy-dark px-6 py-4 flex items-center justify-between text-white">
                         <span class="text-xs font-bold uppercase tracking-wider text-gold">Workshop</span>
@@ -592,7 +574,6 @@
                     </div>
                 </div>
 
-                <!-- Sự kiện 2 -->
                 <div class="bg-white rounded-2xl overflow-hidden border border-gray-200/80 flex flex-col hover:shadow-lg transition-all">
                     <div class="bg-burgundy px-6 py-4 flex items-center justify-between text-white">
                         <span class="text-xs font-bold uppercase tracking-wider text-gold">Tọa đàm</span>
@@ -616,7 +597,6 @@
                     </div>
                 </div>
 
-                <!-- Sự kiện 3 -->
                 <div class="bg-white rounded-2xl overflow-hidden border border-gray-200/80 flex flex-col hover:shadow-lg transition-all">
                     <div class="bg-burgundy-dark px-6 py-4 flex items-center justify-between text-white">
                         <span class="text-xs font-bold uppercase tracking-wider text-gold">Sinh hoạt chuyên đề</span>
@@ -645,9 +625,8 @@
 
     </main>
 
-    <!-- ================= TRANG CHI TIẾT BÀI VIẾT (CHUYỂN TRANG ĐỘC LẬP NHƯ ẢNH THAM CHIẾU 2) ================= -->
+    <!-- ================= TRANG CHI TIẾT BÀI VIẾT ================= -->
     <section id="articlePageView" class="hidden pt-20 min-h-screen bg-white">
-        <!-- Thanh chuyên mục trên cùng -->
         <div class="bg-burgundy-dark text-white">
             <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
                 <button onclick="closeArticlePage(true)" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-gold-light hover:text-white transition-colors">
@@ -658,23 +637,15 @@
             </div>
         </div>
 
-        <!-- Nội dung bài viết chuẩn báo chí/cổng thông tin -->
         <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
             <h1 id="articlePageTitle" class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-burgundy uppercase leading-tight tracking-tight mb-2"></h1>
             <p id="articlePageDate" class="text-xs sm:text-sm text-gray-500 mb-6 pb-4 border-b border-gray-200"></p>
-
-            <!-- Đoạn mở đầu in đậm (Sapo) -->
             <p id="articlePageLead" class="text-base sm:text-lg font-bold text-charcoal leading-relaxed mb-6"></p>
-
-            <!-- Ảnh minh họa bài viết -->
             <div id="articlePageImgWrap" class="mb-7 overflow-hidden rounded-xl border border-gray-200 bg-gray-50">
                 <img id="articlePageImage" src="" alt="" class="w-full max-h-[460px] object-cover">
             </div>
-
-            <!-- Nội dung chi tiết bài viết -->
             <div id="articlePageBody" class="space-y-4 text-sm sm:text-base text-gray-800 leading-relaxed"></div>
 
-            <!-- Nút điều hướng cuối bài -->
             <div class="mt-10 pt-6 border-t border-gray-200 flex flex-wrap items-center justify-between gap-4">
                 <button onclick="closeArticlePage(true)" class="px-5 py-2.5 rounded-xl bg-burgundy text-white text-sm font-semibold hover:bg-burgundy-dark shadow transition-colors inline-flex items-center gap-2">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
@@ -682,7 +653,6 @@
                 </button>
             </div>
 
-            <!-- Các tin khác liên quan -->
             <div class="mt-12 pt-8 border-t border-gray-200">
                 <h3 class="text-sm font-extrabold uppercase tracking-wider text-burgundy mb-4">Các tin hoạt động khác</h3>
                 <div id="articleRelatedList" class="divide-y divide-gray-100"></div>
@@ -711,7 +681,6 @@
                         <p><strong class="text-gold">Fanpage:</strong> <span id="footerFanpage">fb.com/clbsinhviennckh</span></p>
                         <p><strong class="text-gold">Địa điểm:</strong> <span id="footerAddress">Phòng Sinh hoạt CLB, Tầng 3 Nhà A</span></p>
                     </div>
-                    <!-- Nút chỉnh sửa thông tin liên hệ (Chỉ hiện khi đăng nhập quyền Quản trị) -->
                     <div id="contactAdminWrap" class="hidden mt-4">
                         <button onclick="openEditContactModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-gold/50 text-gold text-xs font-bold transition-colors">
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
@@ -720,7 +689,6 @@
                     </div>
                 </div>
 
-                <!-- Liên kết nhanh -->
                 <div class="lg:col-span-3">
                     <h4 class="text-sm font-bold uppercase tracking-wider text-gold mb-4">Liên kết nhanh</h4>
                     <ul class="space-y-2.5 text-sm text-gray-300">
@@ -733,7 +701,6 @@
                     </ul>
                 </div>
 
-                <!-- Form đăng ký nhận tin tuyển thành viên nhanh -->
                 <div class="lg:col-span-4">
                     <h4 class="text-sm font-bold uppercase tracking-wider text-gold mb-4">Nhận thông tin tuyển thành viên</h4>
                     <p class="text-xs text-gray-300 mb-4 leading-relaxed">
@@ -831,7 +798,7 @@
         </div>
     </div>
 
-    <!-- 2. Modal Thêm Ý tưởng Đề tài (Lưu và hiển thị trực tiếp) -->
+    <!-- 2. Modal Thêm Ý tưởng Đề tài -->
     <div id="proposalModal" class="modal fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
         <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative animate-[slideInUp_0.2s_ease-out]">
             <button onclick="closeModal('proposalModal')" class="absolute top-4 right-4 text-gray-400 hover:text-charcoal p-1" aria-label="Đóng">
@@ -921,7 +888,7 @@
         </div>
     </div>
 
-    <!-- 5. Modal Chỉnh sửa Thành viên Ban Chủ nhiệm (Chỉ dành cho Quản trị CLBSVNCKH) -->
+    <!-- 5. Modal Chỉnh sửa Thành viên Ban Chủ nhiệm -->
     <div id="editBoardModal" class="modal fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/55 backdrop-blur-sm">
         <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative animate-[slideInUp_0.2s_ease-out]">
             <button onclick="closeModal('editBoardModal')" class="absolute top-4 right-4 text-gray-400 hover:text-charcoal p-1" aria-label="Đóng">
@@ -954,7 +921,7 @@
         </div>
     </div>
 
-    <!-- 6. Modal Đăng bài Tin hoạt động mới (Chỉ dành cho Quản trị CLBSVNCKH) -->
+    <!-- 6. Modal Đăng bài Tin hoạt động mới -->
     <div id="newsFormModal" class="modal fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/55 backdrop-blur-sm">
         <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative animate-[slideInUp_0.2s_ease-out] max-h-[90vh] overflow-y-auto">
             <button onclick="closeModal('newsFormModal')" class="absolute top-4 right-4 text-gray-400 hover:text-charcoal p-1" aria-label="Đóng">
@@ -1000,7 +967,7 @@
         </div>
     </div>
 
-    <!-- 7. Modal Chỉnh sửa Thông tin Liên hệ Footer (Chỉ dành cho Quản trị CLBSVNCKH) -->
+    <!-- 7. Modal Chỉnh sửa Thông tin Liên hệ Footer -->
     <div id="editContactModal" class="modal fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/55 backdrop-blur-sm">
         <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative animate-[slideInUp_0.2s_ease-out]">
             <button onclick="closeModal('editContactModal')" class="absolute top-4 right-4 text-gray-400 hover:text-charcoal p-1" aria-label="Đóng">
@@ -1031,8 +998,38 @@
     <!-- Container hiển thị thông báo Toast -->
     <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
 
-    <!-- ================= JAVASCRIPT TƯƠNG TÁC & AI ================= -->
+    <!-- ================= JAVASCRIPT TƯƠNG TÁC, FIREBASE & AI ================= -->
     <script>
+        // =========================================================================
+        // 0. KHỞI TẠO KẾT NỐI FIREBASE FIRESTORE (ĐỒNG BỘ DỮ LIỆU CHO CẢ CLB)
+        // =========================================================================
+        const firebaseConfig = {
+            apiKey: "AIzaSyDj6Jshw_zu2QAsPuyVjd29WjQ3JaK7CvA",
+            authDomain: "web-clb-13d5b.firebaseapp.com",
+            projectId: "web-clb-13d5b",
+            storageBucket: "web-clb-13d5b.firebasestorage.app",
+            messagingSenderId: "900238019683",
+            appId: "1:900238019683:web:269f1216569de5a2373c56",
+            measurementId: "G-ZQCWB3CXMD"
+        };
+
+        let db = null;
+        try {
+            if (typeof firebase !== 'undefined') {
+                firebase.initializeApp(firebaseConfig);
+                db = firebase.firestore();
+            }
+        } catch (err) {
+            console.warn('Không thể khởi tạo Firebase:', err);
+        }
+
+        function syncToFirebase(docName, payload) {
+            if (!db) return;
+            db.collection('clb_data').doc(docName).set(payload).catch(err => {
+                console.warn(`Lỗi đồng bộ ${docName} lên Firebase:`, err);
+            });
+        }
+
         // =========================================================================
         // 1. CẤU HÌNH ĐĂNG NHẬP & TRẠNG THÁI NGƯỜI DÙNG
         // =========================================================================
@@ -1079,7 +1076,6 @@
                 adminBanner.classList.add('hidden');
             }
 
-            // Render lại các danh sách có nút quyền quản trị
             renderBoard();
             renderNews();
             renderContactInfo();
@@ -1119,7 +1115,7 @@
         }
 
         // =========================================================================
-        // 1B. QUẢN LÝ BAN CHỦ NHIỆM (CHỈNH SỬA ĐƯỢC KHI ĐĂNG NHẬP QUẢN TRỊ)
+        // 1B. QUẢN LÝ BAN CHỦ NHIỆM (ĐỒNG BỘ FIREBASE)
         // =========================================================================
         const defaultBoard = [
             {
@@ -1160,6 +1156,7 @@
 
         function saveBoard() {
             localStorage.setItem('clb_nckh_board', JSON.stringify(boardData));
+            syncToFirebase('board', { list: boardData });
         }
 
         function getInitials(fullName) {
@@ -1227,11 +1224,11 @@
             saveBoard();
             renderBoard();
             closeModal('editBoardModal');
-            showToast('Đã cập nhật thông tin Ban Chủ nhiệm thành công!');
+            showToast('Đã cập nhật & đồng bộ Ban Chủ nhiệm lên web!');
         });
 
         // =========================================================================
-        // 1C. QUẢN LÝ TIN HOẠT ĐỘNG CLB (THEO GIAO DIỆN ẢNH THAM CHIẾU 1 & 2)
+        // 1C. QUẢN LÝ TIN HOẠT ĐỘNG CLB (ĐỒNG BỘ FIREBASE)
         // =========================================================================
         const defaultNews = [
             {
@@ -1276,6 +1273,7 @@
 
         function saveNews() {
             localStorage.setItem('clb_nckh_news', JSON.stringify(newsData));
+            syncToFirebase('news', { list: newsData });
         }
 
         function renderNews() {
@@ -1350,7 +1348,6 @@
             container.innerHTML = featuredHtml + `<div class="mt-2 divide-y divide-gray-100">${listHtml}</div>`;
         }
 
-        // Định dạng nội dung trang bài viết (tự động in đậm các dòng tiêu đề mục như "I. ...", "II. ...")
         function formatArticleBodyHtml(rawText) {
             const paragraphs = String(rawText || '').split(/\n+/).map(p => p.trim()).filter(Boolean);
             return paragraphs.map(p => {
@@ -1361,7 +1358,6 @@
             }).join('');
         }
 
-        // Chuyển sang trang đọc chi tiết bài viết (SPA page view)
         function openNewsDetail(newsId) {
             const item = newsData.find(n => n.id === newsId);
             if (!item) return;
@@ -1387,7 +1383,6 @@
 
             document.getElementById('articlePageBody').innerHTML = formatArticleBodyHtml(item.content);
 
-            // Render danh sách các tin khác bên dưới bài viết
             const relatedContainer = document.getElementById('articleRelatedList');
             const related = newsData.filter(n => n.id !== newsId).slice(0, 4);
             relatedContainer.innerHTML = related.map(rel => `
@@ -1402,7 +1397,6 @@
             window.scrollTo({ top: 0, behavior: 'instant' });
         }
 
-        // Quay lại trang chủ từ trang đọc bài viết
         function closeArticlePage(scrollToNews = false) {
             document.getElementById('articlePageView').classList.add('hidden');
             document.getElementById('mainLandingView').classList.remove('hidden');
@@ -1446,11 +1440,11 @@
             renderNews();
             this.reset();
             closeModal('newsFormModal');
-            showToast('Đã đăng bài viết mới lên mục Tin hoạt động CLB!');
+            showToast('Đã đăng bài viết & đồng bộ trực tiếp lên web!');
         });
 
         // =========================================================================
-        // 1D. QUẢN LÝ THÔNG TIN LIÊN HỆ FOOTER (EMAIL, FANPAGE, ĐỊA ĐIỂM)
+        // 1D. QUẢN LÝ THÔNG TIN LIÊN HỆ FOOTER (ĐỒNG BỘ FIREBASE)
         // =========================================================================
         const defaultContact = {
             email: 'clb.nckh@sinhvien.edu.vn',
@@ -1495,9 +1489,10 @@
                 address: document.getElementById('editAddressInput').value.trim()
             };
             localStorage.setItem('clb_nckh_contact', JSON.stringify(contactData));
+            syncToFirebase('contact', contactData);
             renderContactInfo();
             closeModal('editContactModal');
-            showToast('Đã cập nhật Email, Fanpage và Địa điểm thành công!');
+            showToast('Đã cập nhật & đồng bộ thông tin liên hệ lên web!');
         });
 
         // =========================================================================
@@ -1590,7 +1585,7 @@
         });
 
         // =========================================================================
-        // 3. NGÂN HÀNG Ý TƯỞNG ĐỀ TÀI (THÊM, LỌC, LƯU LOCALSTORAGE, PHÂN TÍCH AI)
+        // 3. NGÂN HÀNG Ý TƯỞNG ĐỀ TÀI (ĐỒNG BỘ FIREBASE)
         // =========================================================================
         const defaultIdeas = [
             {
@@ -1624,6 +1619,7 @@
 
         function saveIdeas() {
             localStorage.setItem('clb_nckh_ideas', JSON.stringify(ideasData));
+            syncToFirebase('ideas', { list: ideasData });
         }
 
         function escapeHtml(str) {
@@ -1684,7 +1680,6 @@
             }).join('');
         }
 
-        // Lọc ý tưởng
         document.querySelectorAll('.idea-filter-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 document.querySelectorAll('.idea-filter-btn').forEach(b => {
@@ -1696,7 +1691,6 @@
             });
         });
 
-        // Thêm ý tưởng mới từ Modal
         document.getElementById('ideaForm').addEventListener('submit', function(e) {
             e.preventDefault();
             const title = document.getElementById('ideaTitle').value.trim();
@@ -1721,7 +1715,6 @@
             this.reset();
             closeModal('proposalModal');
 
-            // Reset bộ lọc về tất cả để thấy ngay ý tưởng mới
             currentIdeaField = 'all';
             document.querySelectorAll('.idea-filter-btn').forEach(b => {
                 b.className = b.dataset.field === 'all'
@@ -1729,14 +1722,13 @@
                     : 'idea-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-ivory text-gray-700 border border-gray-200 hover:border-burgundy/40 transition-all';
             });
             renderIdeas();
-            showToast('Đã đăng ý tưởng đề tài mới thành công!');
+            showToast('Đã đăng ý tưởng & đồng bộ lên web thành công!');
 
             if (autoAi) {
                 analyzeIdeaWithAI(newIdea.id);
             }
         });
 
-        // Quản trị ý tưởng (chỉ khi đăng nhập CLBSVNCKH)
         function toggleIdeaStatus(id) {
             if (!isLoggedIn) return;
             const idea = ideasData.find(i => i.id === id);
@@ -1756,9 +1748,9 @@
         }
 
         // =========================================================================
-        // 4. TRỢ LÝ AI HƯỚNG DẪN NCKH (TÍCH HỢP GEMINI API)
+        // 4. TRỢ LÝ AI HƯỚNG DẪN NCKH
         // =========================================================================
-        const apiKey = ""; // Hệ thống tự động cấp phát khóa API khi chạy
+        const apiKey = "";
         const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
 
         const AI_SYSTEM_PROMPT = `Bạn là Cố vấn Học thuật AI của CLB Sinh viên Nghiên cứu Khoa học (CLB SV NCKH).
@@ -1771,7 +1763,6 @@ Khi sinh viên đưa ra một ý tưởng hoặc câu hỏi:
         let aiChatHistory = [];
         let isAiLoading = false;
 
-        // Hàm gọi Gemini API có cơ chế thử lại (Exponential Backoff)
         async function callGeminiAPI(contentsPayload, systemText = AI_SYSTEM_PROMPT) {
             const payload = {
                 contents: contentsPayload,
@@ -1811,18 +1802,13 @@ Khi sinh viên đưa ra một ý tưởng hoặc câu hỏi:
             }
         }
 
-        // Chuyển đổi Markdown cơ bản sang HTML sạch để hiển thị đẹp mắt
         function formatAiMarkdown(text) {
             let html = escapeHtml(text);
-            // Tiêu đề ### và ##
             html = html.replace(/^###\s+(.+)$/gm, '<h4>$1</h4>');
             html = html.replace(/^##\s+(.+)$/gm, '<h3>$1</h3>');
-            // In đậm **text**
             html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-            // In nghiêng *text*
             html = html.replace(/\*(.+?)\*/g, '<em>$1</em>');
 
-            // Chuyển các dòng gạch đầu dòng thành danh sách
             const lines = html.split('\n');
             let result = '';
             let inUl = false;
@@ -1917,7 +1903,7 @@ Khi sinh viên đưa ra một ý tưởng hoặc câu hỏi:
                 appendChatBubble('model', reply);
             } catch (error) {
                 removeAiTypingIndicator();
-                aiChatHistory.pop(); // Hoàn tác nếu lỗi
+                aiChatHistory.pop();
                 appendChatBubble('model', 'Xin lỗi, hiện tại kết nối đến máy chủ AI đang gặp gián đoạn. Bạn vui lòng thử gửi lại sau vài giây nhé!');
             } finally {
                 isAiLoading = false;
@@ -1953,7 +1939,6 @@ Mình có thể hỗ trợ bạn:
 Bạn đang ấp ủ ý tưởng gì hoặc gặp khó khăn ở bước nào? Hãy nhắn cho mình nhé!`);
         }
 
-        // Xử lý submit form Chat AI & nhấn Enter
         document.getElementById('aiChatForm').addEventListener('submit', function(e) {
             e.preventDefault();
             const input = document.getElementById('aiUserInput');
@@ -1971,7 +1956,7 @@ Bạn đang ấp ủ ý tưởng gì hoặc gặp khó khăn ở bước nào? H
         });
 
         // =========================================================================
-        // 5. HỎI ĐÁP KINH NGHIỆM NCKH (CÓ CHỨC NĂNG TRẢ LỜI CHO QUẢN TRỊ CLBSVNCKH)
+        // 5. HỎI ĐÁP KINH NGHIỆM NCKH (ĐỒNG BỘ FIREBASE)
         // =========================================================================
         const defaultQA = [
             {
@@ -2013,6 +1998,7 @@ Bạn đang ấp ủ ý tưởng gì hoặc gặp khó khăn ở bước nào? H
 
         function saveQA() {
             localStorage.setItem('clb_nckh_qa', JSON.stringify(qaData));
+            syncToFirebase('qa', { list: qaData });
         }
 
         function renderQA() {
@@ -2028,7 +2014,6 @@ Bạn đang ấp ủ ý tưởng gì hoặc gặp khó khăn ở bước nào? H
                 const isAnswered = item.status === 'Đã giải đáp';
                 const badgeClass = isAnswered ? 'bg-gold-light text-gold-dark' : 'bg-gray-200 text-gray-700';
 
-                // Giao diện trả lời nhanh dành riêng cho tài khoản Quản trị CLBSVNCKH
                 const adminReplyBox = isLoggedIn ? `
                     <div class="mt-4 pt-4 border-t border-dashed border-gray-300">
                         <label class="block text-xs font-bold text-burgundy mb-2">Công cụ Quản trị (CLBSVNCKH) — Cập nhật câu trả lời:</label>
@@ -2085,7 +2070,7 @@ Bạn đang ấp ủ ý tưởng gì hoặc gặp khó khăn ở bước nào? H
             qaItem.status = 'Đã giải đáp';
             saveQA();
             renderQA();
-            showToast('Đã lưu câu trả lời của Ban Chuyên môn!');
+            showToast('Đã lưu & đồng bộ câu trả lời lên web!');
         }
 
         async function draftQaAnswerWithAI(qaId) {
@@ -2156,11 +2141,58 @@ Bạn đang ấp ủ ý tưởng gì hoặc gặp khó khăn ở bước nào? H
             });
 
             renderQA();
-            showToast('Gửi câu hỏi thành công! Câu hỏi đã được thêm vào danh sách.');
+            showToast('Gửi câu hỏi thành công! Câu hỏi đã được đồng bộ lên web.');
         });
 
         // =========================================================================
-        // 6. CHUYỂN TAB CƠ CẤU, QUẢN LÝ MODAL, TOAST & MENU MOBILE
+        // 6. LẮNG NGHE DỮ LIỆU THỜI GIAN THỰC TỪ FIREBASE FIRESTORE
+        // =========================================================================
+        function initFirebaseListeners() {
+            if (!db) return;
+
+            db.collection('clb_data').doc('board').onSnapshot(doc => {
+                if (doc.exists && Array.isArray(doc.data().list)) {
+                    boardData = doc.data().list;
+                    localStorage.setItem('clb_nckh_board', JSON.stringify(boardData));
+                    renderBoard();
+                }
+            }, err => console.warn('Firebase board listen error:', err));
+
+            db.collection('clb_data').doc('news').onSnapshot(doc => {
+                if (doc.exists && Array.isArray(doc.data().list)) {
+                    newsData = doc.data().list;
+                    localStorage.setItem('clb_nckh_news', JSON.stringify(newsData));
+                    renderNews();
+                }
+            }, err => console.warn('Firebase news listen error:', err));
+
+            db.collection('clb_data').doc('contact').onSnapshot(doc => {
+                if (doc.exists && doc.data().email) {
+                    contactData = doc.data();
+                    localStorage.setItem('clb_nckh_contact', JSON.stringify(contactData));
+                    renderContactInfo();
+                }
+            }, err => console.warn('Firebase contact listen error:', err));
+
+            db.collection('clb_data').doc('ideas').onSnapshot(doc => {
+                if (doc.exists && Array.isArray(doc.data().list)) {
+                    ideasData = doc.data().list;
+                    localStorage.setItem('clb_nckh_ideas', JSON.stringify(ideasData));
+                    renderIdeas();
+                }
+            }, err => console.warn('Firebase ideas listen error:', err));
+
+            db.collection('clb_data').doc('qa').onSnapshot(doc => {
+                if (doc.exists && Array.isArray(doc.data().list)) {
+                    qaData = doc.data().list;
+                    localStorage.setItem('clb_nckh_qa', JSON.stringify(qaData));
+                    renderQA();
+                }
+            }, err => console.warn('Firebase qa listen error:', err));
+        }
+
+        // =========================================================================
+        // 7. CHUYỂN TAB CƠ CẤU, QUẢN LÝ MODAL, TOAST & MENU MOBILE
         // =========================================================================
         function switchStructureTab(tab) {
             const deptTab = document.getElementById('tabDepartments');
@@ -2256,7 +2288,6 @@ Bạn đang ấp ủ ý tưởng gì hoặc gặp khó khăn ở bước nào? H
             link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
         });
 
-        // Khi đang ở trang đọc bài viết mà bấm vào các liên kết menu thì tự quay về trang chính
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', () => {
                 const articleView = document.getElementById('articlePageView');
@@ -2270,6 +2301,7 @@ Bạn đang ấp ủ ý tưởng gì hoặc gặp khó khăn ở bước nào? H
         renderPublications();
         updateAuthUI();
         resetAiChat();
+        initFirebaseListeners();
     </script>
 </body>
 </html>
